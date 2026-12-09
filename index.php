@@ -4237,6 +4237,15 @@ EOT;
 		return true;
 	}
 
+		protected function uploadFileName(string $fileName): string
+	{
+		$dot = strrpos($fileName, '.');
+		if ($dot === false) {
+			return $fileName;
+		}
+		return str_replace('.', '_', substr($fileName, 0, $dot)) . substr($fileName, $dot);
+	}
+	
 	/**
 	 * Upload file to files folder
 	 * List of allowed extensions
@@ -4356,6 +4365,7 @@ EOT;
 			'',
 			htmlspecialchars(strip_tags($_FILES['uploadFile']['name']))
 		));
+		$fileName = $this->uploadFileName($fileName);
 		$nameExploded = explode('.', $fileName);
 		$ext = strtolower(array_pop($nameExploded));
 
