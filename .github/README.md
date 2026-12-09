@@ -86,6 +86,7 @@ Note: Some plugins also include other libraries such as jQuery, default WonderCM
 - WonderCMS includes CSRF verification tokens for each user action and additionally uses the hash_equals function to prevent CSRF token timing attacks.
 - Login attempts are throttled: 10 wrong passwords from one address pause further attempts from it for 15 minutes (since 3.7.2).
 - Sessions are bound to the password; changing it ends every other session (since 3.7.2).
+- An uploaded file keeps only its last extension. Earlier dots are stored as underscores, so notes.php.gif is saved as notes_php.gif.
 - Found a security issue? Email report@wondercms.com or open a private GitHub security advisory; see [SECURITY.md](SECURITY.md).
 - No known vulnerabilities.
    - Special thanks to yassineaddi, hypnito, Ramon Dunker and other security researchers.
