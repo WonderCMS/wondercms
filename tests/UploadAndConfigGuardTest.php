@@ -503,4 +503,17 @@ final class UploadAndConfigGuardTest extends TestCase
 		$this->assertFileExists(__DIR__ . '/../data_test/files_test/keep.txt');
 		$this->assertDirectoryExists(__DIR__ . '/../data_test/files_test');
 	}
+		public function testAnUploadKeepsOnlyItsLastExtension(): void
+	{
+		$method = new ReflectionMethod(Wcms::class, 'uploadFileName');
+		if (PHP_VERSION_ID < 80100) {
+			$method->setAccessible(true);
+		}
+		$this->assertSame('notes_php.gif', $method->invoke($this->wcms, 'notes.php.gif'));
+		$this->assertSame('my_photo_2024.jpg', $method->invoke($this->wcms, 'my.photo.2024.jpg'));
+		$this->assertSame('photo.jpg', $method->invoke($this->wcms, 'photo.jpg'));
+		$this->assertSame('.htaccess', $method->invoke($this->wcms, '.htaccess'));
+		$this->assertSame('_notes.txt', $method->invoke($this->wcms, '.notes.txt'));
+		$this->assertSame('README', $method->invoke($this->wcms, 'README'));
+	}
 }
